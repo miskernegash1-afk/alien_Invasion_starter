@@ -70,10 +70,28 @@ class AlienInvasion:
         self.ship.update()
         # Milestone 2: Update fleet movement.
         self.alien_fleet.update_fleet()
+        self._check_laser_hits()
         self._update_screen()
         self.clock.tick(self.settings.FPS)
 
     pygame.quit()
+
+
+    def _check_laser_hits(self) -> None:
+        """Remove aliens and lasers when they collide."""
+
+        collisions = self.alien_fleet.check_collisions(
+            self.ship.arsenal.arsenal
+        )
+
+        if collisions:
+            self.impact_sound.play()
+            print(f"Aliens destroyed: {len(collisions)}")
+
+        # Create a new fleet after all aliens are destroyed.
+        if self.alien_fleet.check_destroyed_status():
+            self.alien_fleet.create_fleet()
+
 
     def _check_collisions(self) -> None:
         if self.ship.check_collisions(self.alien_fleet.fleet):
