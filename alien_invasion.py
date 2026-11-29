@@ -51,6 +51,9 @@ class AlienInvasion:
         self.ship = Ship(self, Arsenal(self))
         # Milestone 2: Create the V-shaped alien fleet.
         self.alien_fleet = AlienFleet(self)
+        # Milestone 2: Track spaceship lives.
+        self.game_stats = GameStats(self)
+        print(f"Starting lives: {self.game_stats.ships_left}")
         # Milestone 2 - Alien fleet disabled
         #self.alien_fleet = AlienFleet(self)
         #self.alien_fleet.create_fleet()
@@ -59,22 +62,24 @@ class AlienInvasion:
         #self.play_button = Button(self, 'Play')
         self.game_active = True
         
+    
     def run_game(self) -> None:
-        # Game loop
-       while self.running:
-        self._check_events()
+        """Run the main game loop."""
+        while self.running:
+            self._check_events()
 
-        if not self.running:
-            break
+            if not self.running:
+                break
 
-        self.ship.update()
-        # Milestone 2: Update fleet movement.
-        self.alien_fleet.update_fleet()
-        self._check_laser_hits()
-        self._update_screen()
-        self.clock.tick(self.settings.FPS)
+            if self.game_active:
+                self.ship.update()
+                self.alien_fleet.update_fleet()
+                self._check_laser_hits()
+                self._check_ship_hits()
+            self._update_screen()
+            self.clock.tick(self.settings.FPS)
 
-    pygame.quit()
+        pygame.quit()
 
 
     def _check_laser_hits(self) -> None:
@@ -91,6 +96,52 @@ class AlienInvasion:
         # Create a new fleet after all aliens are destroyed.
         if self.alien_fleet.check_destroyed_status():
             self.alien_fleet.create_fleet()
+    
+    def _check_ship_hits(self) -> None:
+        """Lose a life when an alien hits the ship or screen bottom."""
+
+        ship_hit = pygame.sprite.spritecollideany(
+            self.ship, self.alien_fleet.fleet
+        )
+
+        bottom_hit = self.alien_fleet.check_fleet_bottom()
+
+        if ship_hit or bottom_hit:
+            self.game_stats.ships_left -= 1
+
+            print(f"Lives remaining: {self.game_stats.ships_left}")
+
+            if self.game_stats.ships_left <= 0:
+                self.game_active = False
+                print("GAME OVER!")
+            else:
+                self.ship.arsenal.arsenal.empty()
+                self.alien_fleet.create_fleet()
+                self.ship._center_ship()
+
+    
+    def _check_ship_hits(self) -> None:
+        """Lose a life when an alien hits the ship or screen bottom."""
+
+        ship_hit = pygame.sprite.spritecollideany(
+            self.ship, self.alien_fleet.fleet
+        )
+
+        bottom_hit = self.alien_fleet.check_fleet_bottom()
+
+        if ship_hit or bottom_hit:
+            self.game_stats.ships_left -= 1
+
+            print(f"Lives remaining: {self.game_stats.ships_left}")
+
+            if self.game_stats.ships_left <= 0:
+                self.game_active = False
+                print("GAME OVER!")
+            else:
+                self.ship.arsenal.arsenal.empty()
+                self.alien_fleet.create_fleet()
+                self.ship._center_ship()
+
 
 
     def _check_collisions(self) -> None:
