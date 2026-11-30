@@ -1,3 +1,11 @@
+"""
+Program Name: Frozen Planet Defense - Track 2
+Author: Misker Negash
+Purpose: Control frozen alien movement, appearance, and visual effects.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: November 29, 2026
+"""
+
 import pygame
 from pygame.sprite import Sprite
 from typing import TYPE_CHECKING
@@ -7,6 +15,8 @@ if TYPE_CHECKING:
 
 
 class Alien(Sprite):
+
+    """Represent a frozen enemy spaceship."""
     def __init__(self, fleet:'AlienFleet', x: float, y: float) -> None:
         super().__init__()
 
@@ -30,6 +40,7 @@ class Alien(Sprite):
         self.y = float(self.rect.y)
 
     def update(self) -> None:
+     """Move the alien left or right across the screen."""
      temp_speed = self.settings.fleet_speed
 
      #if self.check_edges():

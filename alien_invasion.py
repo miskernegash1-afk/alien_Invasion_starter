@@ -18,8 +18,9 @@ from button import Button
 from hud import HUD
 
 class AlienInvasion:
-
+    """Manage the Frozen Planet Defense game."""
     def __init__(self) -> None:
+        """Initialize the game settings, assets, sounds, and sprites."""
         pygame.init()
         # Milestone 2: Create the V-shaped alien fleet.
         self.settings = Settings()
@@ -97,27 +98,7 @@ class AlienInvasion:
         if self.alien_fleet.check_destroyed_status():
             self.alien_fleet.create_fleet()
     
-    def _check_ship_hits(self) -> None:
-        """Lose a life when an alien hits the ship or screen bottom."""
-
-        ship_hit = pygame.sprite.spritecollideany(
-            self.ship, self.alien_fleet.fleet
-        )
-
-        bottom_hit = self.alien_fleet.check_fleet_bottom()
-
-        if ship_hit or bottom_hit:
-            self.game_stats.ships_left -= 1
-
-            print(f"Lives remaining: {self.game_stats.ships_left}")
-
-            if self.game_stats.ships_left <= 0:
-                self.game_active = False
-                print("GAME OVER!")
-            else:
-                self.ship.arsenal.arsenal.empty()
-                self.alien_fleet.create_fleet()
-                self.ship._center_ship()
+    
 
     
     def _check_ship_hits(self) -> None:
@@ -142,37 +123,6 @@ class AlienInvasion:
                 self.alien_fleet.create_fleet()
                 self.ship._center_ship()
 
-
-
-    def _check_collisions(self) -> None:
-        if self.ship.check_collisions(self.alien_fleet.fleet):
-             self._check_game_status()
-        # subtract one life if possible
-    
-    # check collisions for aliens and bottom of screen
-         # check collisions
-        if self.alien_fleet.check_fleet_bottom():
-            self._check_game_status()
-
-    
-    # check collisions of projectiles and aliens
-        collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
-
-        if collisions:
-           self.impact_sound.play()
-           self.impact_sound.fadeout(500)
-           self.game_stats.update(collisions)
-           self.hud.update_scores()
-        
-
-        if self.alien_fleet.check_destroyed_status():
-         self._reset_level()
-         self.settings.increase_difficulty()
-         #update game stats level
-         self.game_stats.update_level()
-     
-         #update HUD level
-         self.hud.update_level()
     def _check_game_status(self) -> None:
     
      if self.game_stats.ships_left > 0:
@@ -226,10 +176,10 @@ class AlienInvasion:
                 self._check_keyup_events(event)
 
 
-    def check_button_clicked(self):
-        mouse_pos = pygame.mouse.get_pos()
-        if self.play_button.check_clicked(mouse_pos):
-            self.restart_game()
+    #def check_button_clicked(self):
+        #mouse_pos = pygame.mouse.get_pos()
+        #if self.play_button.check_clicked(mouse_pos):
+            #self.restart_game()
 
     def _check_keyup_events(self, event) -> None:
             if event.key == pygame.K_RIGHT:

@@ -1,3 +1,10 @@
+"""
+Program Name: Frozen Planet Defense - Track 2
+Author: Misker Negash
+Purpose: Create and control a V-shaped fleet of frozen alien spaceships.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: November 29, 2026
+"""
 import pygame
 from alien import Alien
 from typing import TYPE_CHECKING
@@ -8,8 +15,9 @@ if TYPE_CHECKING:
 
 
 class AlienFleet:
-
+    """Manage a fleet of frozen alien spaceships."""
     def __init__(self, game: 'AlienInvasion') -> None:
+        """Initialize the fleet, movement settings, and aliens."""
         self.game = game
         self.settings = game.settings
         self.fleet = pygame.sprite.Group()

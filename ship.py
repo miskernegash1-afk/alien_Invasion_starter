@@ -1,4 +1,10 @@
-
+"""
+Program Name: Frozen Planet Defense - Track 2
+Author: Misker Negash
+Purpose: Control spaceship movement, positioning, drawing, and firing.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: November 29, 2026
+"""
 import pygame
 from typing import TYPE_CHECKING
 from arsenal import Arsenal
@@ -8,8 +14,9 @@ if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
 
 class Ship:
-
+    """Manage the player's spaceship."""
     def __init__(self, game: 'AlienInvasion', arsenal) -> None:
+        """Initialize the spaceship and set its starting position."""
         self.game = game
         self.settings = game.settings
         self.screen = game.screen

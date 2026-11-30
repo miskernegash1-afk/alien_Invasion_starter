@@ -3,7 +3,7 @@ Program Name: Frozen Planet Defense - Track 2
 Author: Misker Negash
 Purpose: Store game settings and custom asset file paths.
 Starter Code Links: Add your actual course starter-code URL.
-Date Updated: November 21, 2026
+Date Updated: November 29, 2026
 """
 from pathlib import Path
 
@@ -51,6 +51,7 @@ class Settings:
         self.font_file = self.base_dir / 'Assets' / 'Fonts' / 'Silkscreen' / 'Silkscreen-Bold.ttf'
         
     def initialize_dynamic_settings(self) -> None:
+        """Initialize settings that change throughout the game."""
         self.ship_speed = 5
         self.starting_ship_count = 3
         self.bullet_w = 25
@@ -63,6 +64,7 @@ class Settings:
 
     
     def increase_difficulty(self) -> None:
+        """Increase speed settings and alien point values."""
         self.ship_speed *= self.difficulty_scale
         self.bullet_speed *= self.difficulty_scale
         self.fleet_speed *= self.difficulty_scale

@@ -1,3 +1,10 @@
+"""
+Program Name: Frozen Planet Defense - Track 2
+Author: Misker Negash
+Purpose: Track player lives, game levels, and saved scores.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: November 29, 2026
+"""
 from pathlib import Path
 import json
 
@@ -9,8 +16,9 @@ if TYPE_CHECKING:
 
 
 class GameStats():
-
+    """Track player lives, game levels, and saved scores."""
     def __init__(self, game: 'AlienInvasion') -> None:
+        """Initialize game statistics and load saved scores."""
         self.game = game
         self.settings = game.settings
         self.max_score = 0
