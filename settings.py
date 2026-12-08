@@ -41,9 +41,9 @@ class Settings:
         self.fleet_direction = 1
         self.fleet_drop_speed = 40
 
-        self.button_w = 25
-        self.button_h = 50
-        self.button_color = (0, 135, 50)
+        self.button_w = 220
+        self.button_h =  65
+        self.button_color = (25, 110, 165)
 
         self.text_color = (255, 255, 255)
         self.button_font_size = 48

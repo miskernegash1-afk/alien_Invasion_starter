@@ -1,4 +1,13 @@
 
+"""
+Program Name: Frozen Planet Defense - Track 2
+Author: Misker Negash
+Purpose: Create and manage the game's Play button.
+Starter Code Links: https://github.com/RedBeard41/alien_Invasion_starter
+Date Updated: December 8, 2026
+"""
+
+
 import pygame
 from typing import TYPE_CHECKING
 
@@ -15,7 +24,7 @@ class Button:
         self.settings = game.settings
 
         self.font = pygame.font.Font(
-            self.settings.font_file,
+            str(self.settings.font_file),
             self.settings.button_font_size)
 
         self.rect = pygame.Rect(0, 0, self.settings.button_w,self.settings.button_h)

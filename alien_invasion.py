@@ -60,8 +60,10 @@ class AlienInvasion:
         #self.alien_fleet.create_fleet()
         
         # Final Submission - Play button disabled
-        #self.play_button = Button(self, 'Play')
-        self.game_active = True
+        self.play_button = Button(self, 'Play')
+
+        # Wait for the player to click Play.
+        self.game_active =False
         
     
     def run_game(self) -> None:
@@ -141,14 +143,18 @@ class AlienInvasion:
     
      
     def restart_game(self):
+        """Reset the game and start again with three lives."""
         self.settings.initialize_dynamic_settings()
-        # reset Game stats
         self.game_stats.reset_stats()
-        self.hud.update_scores()
         # update HUD scores
         # reset level
         self._reset_level()
         self.ship._center_ship()
+
+         # Stop any previous spaceship movement.
+        self.ship.moving_left = False
+        self.ship.moving_right = False
+
         self.game_active = True
         pygame.mouse.set_visible(False)
 
@@ -159,21 +165,34 @@ class AlienInvasion:
         self.ship.draw()
         # Milestone 2: Display the V-shaped aliens.
         self.alien_fleet.draw()
+          # Display Play when the game is inactive.
+        if not self.game_active:
+            self.play_button.draw()
+            pygame.mouse.set_visible(True)
 
         pygame.display.flip()
 
     
+    
     def _check_events(self) -> None:
-        """Handle game window and keyboard events."""
+        """Handle keyboard, mouse, and window events."""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
 
             elif event.type == pygame.KEYDOWN:
-                self._check_keydown_events(event)
+                if self.game_active or event.key == pygame.K_q:
+                    self._check_keydown_events(event)
 
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
+
+            # Final Submission: Activate the Play button.
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                if not self.game_active:
+                    if self.play_button.check_clicked(event.pos):
+                         self.restart_game()
+                        
 
 
     #def check_button_clicked(self):
