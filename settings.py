@@ -30,6 +30,8 @@ class Settings:
         self.bullet_file = self.base_dir / 'Assets' / 'images' / 'ice_laser.png'
         self.laser_sound = self.base_dir / 'Assets' / 'sound' / 'explosion5.OGG'
         self.impact_sound = self.base_dir / 'Assets' / 'sound' / 'ice_explosion.wav'
+        # Final Submission: Continuous background music.
+        self.background_music = self.base_dir / 'Assets' / 'sound' / 'frozen_background_music.wav'
         # Final Submission: Play button click sound.
         self.button_click_sound = self.base_dir / 'Assets' / 'sound' / 'ice_button_click.wav'
 

@@ -45,6 +45,11 @@ class AlienInvasion:
         pygame.mixer.init()
         self.laser_sound = pygame.mixer.Sound(self.settings.laser_sound)
         self.laser_sound.set_volume(0.7)
+                # Load the frozen-themed background music.
+        pygame.mixer.music.load(
+            str(self.settings.background_music)
+        )
+        pygame.mixer.music.set_volume(0.3)
 
         self.impact_sound = pygame.mixer.Sound(str(self.settings.impact_sound))
         self.impact_sound.set_volume(0.7)
@@ -141,6 +146,7 @@ class AlienInvasion:
 
             if self.game_stats.ships_left <= 0:
                 self.game_active = False
+                pygame.mixer.music.stop()
                 print("GAME OVER!")
             else:
                 self.ship.arsenal.arsenal.empty()
@@ -179,7 +185,8 @@ class AlienInvasion:
 
         self.game_active = True
         pygame.mouse.set_visible(False)
-
+                # Play background music continuously.
+        pygame.mixer.music.play(-1)
      
     def _update_screen(self):
         """Draw only the custom background, ship, and lasers."""
