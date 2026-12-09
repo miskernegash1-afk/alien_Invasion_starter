@@ -23,9 +23,12 @@ class Button:
         self.boundaries = game.screen.get_rect()
         self.settings = game.settings
 
-        self.font = pygame.font.Font(
-            str(self.settings.font_file),
-            self.settings.button_font_size)
+                # Final Submission: Use Verdana for the Play button.
+        self.font = pygame.font.SysFont(
+            "Verdana",
+            self.settings.button_font_size,
+            bold=True
+        )
 
         self.rect = pygame.Rect(0, 0, self.settings.button_w,self.settings.button_h)
         self.rect.center = self.boundaries.center

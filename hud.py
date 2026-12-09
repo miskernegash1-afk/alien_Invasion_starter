@@ -14,8 +14,12 @@ class HUD:
         self.screen = game.screen
         self.boundaries = game.screen.get_rect()
         self.game_stats = game.game_stats
-        self.font = pygame.font.Font(self.settings.font_file,
-            self.settings.HUD_font_size)
+                # Final Submission: Use a web-safe font for the HUD.
+        self.font = pygame.font.SysFont(
+            "Verdana",
+            self.settings.HUD_font_size,
+            bold=True
+        )
         self.padding = 20
         self.update_scores()
         self._setup_life_image()
