@@ -48,6 +48,11 @@ class AlienInvasion:
 
         self.impact_sound = pygame.mixer.Sound(str(self.settings.impact_sound))
         self.impact_sound.set_volume(0.7)
+                # Final Submission: Load the Play button click sound.
+        self.button_click_sound = pygame.mixer.Sound(
+            str(self.settings.button_click_sound)
+        )
+        self.button_click_sound.set_volume(0.7)
         
         self.ship = Ship(self, Arsenal(self))
         # Milestone 2: Create the V-shaped alien fleet.
@@ -225,8 +230,8 @@ class AlienInvasion:
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if not self.game_active:
                     if self.play_button.check_clicked(event.pos):
-                         self.restart_game()
-                        
+                        self.button_click_sound.play()
+                        self.restart_game()
 
 
     #def check_button_clicked(self):
