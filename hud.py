@@ -23,11 +23,13 @@ class HUD:
 
     
     def _setup_life_image(self) -> None:
+        """Load and resize the spaceship icons for remaining lives."""
         self.life_image = pygame.image.load(self.settings.ship_file)
+
         self.life_image = pygame.transform.scale(
-            self.life_image,
-            (self.settings.ship_w, self.settings.ship_h)
-        )
+           self.life_image,
+            (36, 50)
+            )
         self.life_rect = self.life_image.get_rect()
 
     
@@ -103,8 +105,10 @@ class HUD:
     def _draw_lives(self) -> None:
         current_x = self.padding
         current_y = self.padding
-
-        for _ in range(self.game_stats.ships_left):
+        if getattr(self, "_last_lives", None) != self.game_stats.ships_left:
+         print("HUD lives:", self.game_stats.ships_left)
+         self._last_lives = self.game_stats.ships_left
+        for _ in range(self.game.game_stats.ships_left):
             self.screen.blit(self.life_image, (current_x, current_y))
             current_x += self.life_rect.width + self.padding
 

@@ -37,8 +37,8 @@ class AlienInvasion:
             (self.settings.screen_w, self.settings.screen_h)
             )
         # Final Submission - Disabled for Milestone 1
-        #self .game_stats = GameStats(self)
-        #self.hud = HUD(self) 
+        self .game_stats = GameStats(self)
+        self.hud = HUD(self) 
         self.running = True
         self.clock = pygame.time.Clock()
         
@@ -54,7 +54,7 @@ class AlienInvasion:
         self.alien_fleet = AlienFleet(self)
         # Milestone 2: Track spaceship lives.
         self.game_stats = GameStats(self)
-        print(f"Starting lives: {self.game_stats.ships_left}")
+    
         # Milestone 2 - Alien fleet disabled
         #self.alien_fleet = AlienFleet(self)
         #self.alien_fleet.create_fleet()
@@ -95,9 +95,25 @@ class AlienInvasion:
         if collisions:
             self.impact_sound.play()
             print(f"Aliens destroyed: {len(collisions)}")
+                # Add 50 points for each destroyed alien.
+                        # Award points for destroyed aliens.
+            points = len(collisions) * self.settings.alien_points
+            self.game_stats.score += points
 
-        # Create a new fleet after all aliens are destroyed.
+            # Update the high score if the player beats it.
+            if self.game_stats.score > self.game_stats.hi_score:
+                self.game_stats.hi_score = self.game_stats.score
+            
+            self.hud.game_stats = self.game_stats
+            # Refresh the HUD.
+            self.hud.update_scores()
+
+     
+                # Increase the level after destroying all aliens.
         if self.alien_fleet.check_destroyed_status():
+            self.game_stats.level += 1
+            self.hud.game_stats = self.game_stats
+            self.hud.update_level()
             self.alien_fleet.create_fleet()
     
     
@@ -115,7 +131,8 @@ class AlienInvasion:
         if ship_hit or bottom_hit:
             self.game_stats.ships_left -= 1
 
-            print(f"Lives remaining: {self.game_stats.ships_left}")
+            #print(f"Lives remaining: {self.game_stats.ships_left}")
+            print("HUD lives:", self.hud.game_stats.ships_left)
 
             if self.game_stats.ships_left <= 0:
                 self.game_active = False
@@ -165,10 +182,27 @@ class AlienInvasion:
         self.ship.draw()
         # Milestone 2: Display the V-shaped aliens.
         self.alien_fleet.draw()
+        self.hud.draw()
           # Display Play when the game is inactive.
         if not self.game_active:
             self.play_button.draw()
             pygame.mouse.set_visible(True)
+
+         # Show GAME OVER after losing all three lives.
+            if self.game_stats.ships_left <= 0:
+                game_over_image = self.play_button.font.render(
+                    "GAME OVER", True, (255, 255, 255)
+                )
+
+                game_over_rect = game_over_image.get_rect(
+                    center=(
+                        self.settings.screen_w // 2,
+                        self.settings.screen_h // 2 - 110
+                    )
+                )
+
+                self.screen.blit(game_over_image, game_over_rect)
+
 
         pygame.display.flip()
 

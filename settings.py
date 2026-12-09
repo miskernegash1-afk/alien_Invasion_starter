@@ -39,7 +39,7 @@ class Settings:
         self.alien_h = 40
         self.fleet_speed = 2
         self.fleet_direction = 1
-        self.fleet_drop_speed = 40
+        self.fleet_drop_speed = 100
 
         self.button_w = 220
         self.button_h =  65
