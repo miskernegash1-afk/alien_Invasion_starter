@@ -37,8 +37,8 @@ class AlienInvasion:
             (self.settings.screen_w, self.settings.screen_h)
             )
         # Final Submission - Disabled for Milestone 1
-        self .game_stats = GameStats(self)
-        self.hud = HUD(self) 
+        #self .game_stats = GameStats(self)
+       # self.hud = HUD(self) 
         self.running = True
         self.clock = pygame.time.Clock()
         
@@ -64,7 +64,7 @@ class AlienInvasion:
         self.alien_fleet = AlienFleet(self)
         # Milestone 2: Track spaceship lives.
         self.game_stats = GameStats(self)
-    
+        self.hud = HUD(self)
         # Milestone 2 - Alien fleet disabled
         #self.alien_fleet = AlienFleet(self)
         #self.alien_fleet.create_fleet()
