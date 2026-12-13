@@ -32,6 +32,8 @@ class Settings:
         self.impact_sound = self.base_dir / 'Assets' / 'sound' / 'ice_explosion.wav'
         # Final Submission: Continuous background music.
         self.background_music = self.base_dir / 'Assets' / 'sound' / 'frozen_background_music.wav'
+        # Final Submission: Music for the GAME OVER screen.
+        self.game_over_music = self.base_dir / 'Assets' / 'sound' / 'frozen_game_over_music.wav'
         # Final Submission: Play button click sound.
         self.button_click_sound = self.base_dir / 'Assets' / 'sound' / 'ice_button_click.wav'
 

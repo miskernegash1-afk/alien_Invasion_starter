@@ -146,7 +146,17 @@ class AlienInvasion:
 
             if self.game_stats.ships_left <= 0:
                 self.game_active = False
+
+                # Stop background music and load GAME OVER music.
                 pygame.mixer.music.stop()
+                pygame.mixer.music.load(
+                    str(self.settings.game_over_music)
+                )
+                pygame.mixer.music.set_volume(0.4)
+
+                # Repeat GAME OVER music until PLAY is clicked.
+                pygame.mixer.music.play(-1)
+
                 print("GAME OVER!")
             else:
                 self.ship.arsenal.arsenal.empty()
@@ -186,6 +196,12 @@ class AlienInvasion:
         self.game_active = True
         pygame.mouse.set_visible(False)
                 # Play background music continuously.
+                # Stop GAME OVER music and restart background music.
+        pygame.mixer.music.stop()
+        pygame.mixer.music.load(
+            str(self.settings.background_music)
+        )
+        pygame.mixer.music.set_volume(0.3)
         pygame.mixer.music.play(-1)
      
     def _update_screen(self):
